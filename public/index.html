@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Виявлення аномалій у логах</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f9;
+        color: #333;
+        margin: 0;
+        padding: 20px;
+      }
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        font-size: 24px;
+        text-align: center;
+      }
+      .controls {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        justify-content: center;
+        align-items: center;
+      }
+      button,
+      input[type="file"] {
+        padding: 10px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+      }
+      button {
+        background-color: #007bff;
+        color: white;
+        cursor: pointer;
+        border: none;
+        font-weight: bold;
+      }
+      button:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+      }
+      button:hover:not(:disabled) {
+        background-color: #0056b3;
+      }
+      #status {
+        text-align: center;
+        margin-bottom: 15px;
+        font-weight: bold;
+        color: #555;
+      }
+      .error {
+        color: red;
+      }
+      .success {
+        color: green;
+      }
+      canvas {
+        max-width: 100%;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Система аналізу серверних логів</h1>
+      <div class="controls">
+        <input type="file" id="fileInput" accept=".csv" />
+        <button id="analyzeBtn">Аналізувати</button>
+        <button id="downloadBtn" disabled>Зберегти звіт (.csv)</button>
+      </div>
+      <div id="status">Очікування завантаження файлу...</div>
+      <canvas id="anomalyChart"></canvas>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
