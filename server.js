@@ -17,6 +17,21 @@ app.post("/api/analyze", upload.single("logfile"), (req, res) => {
     return res.status(400).json({ error: "Будь ласка, завантажте файл." });
   }
 
+  // Перевірка на правильний формат (щоб відхилити .docx, .jpg тощо)
+  if (!req.file.originalname.endsWith(".csv")) {
+    logger.error("Завантажено файл невірного формату.");
+    fs.unlinkSync(req.file.path); // Видаляємо помилковий файл з сервера
+    return res
+      .status(400)
+      .json({ error: "Невірний формат файлу! Завантажте лише .csv." });
+  } // Перевірка на порожній файл
+
+  if (req.file.size === 0) {
+    logger.error("Завантажено порожній файл.");
+    fs.unlinkSync(req.file.path);
+    return res.status(400).json({ error: "Файл порожній. Перевірте дані." });
+  }
+
   logger.info(`Отримано файл для аналізу: ${req.file.originalname}`);
   const results = [];
   const filePath = req.file.path;
