@@ -47,7 +47,6 @@ document.addEventListener("DOMContentLoaded", () => {
   downloadBtn.addEventListener("click", () => {
     if (!analyzedData) return;
 
-    // Формуємо CSV тільки з аномалій
     const anomalies = analyzedData.filter((d) => d.is_anomaly);
     if (anomalies.length === 0) {
       alert("Аномалій не знайдено, звіт порожній.");
@@ -56,8 +55,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const keys = Object.keys(anomalies[0]);
     const csvContent = [
-      keys.join(","), // Заголовки
-      ...anomalies.map((row) => keys.map((k) => row[k]).join(",")), // Дані
+      keys.join(","),
+      ...anomalies.map((row) => keys.map((k) => row[k]).join(",")),
     ].join("\n");
 
     const blob = new Blob([csvContent], { type: "text/csv" });
@@ -78,7 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function drawChart(data, colX, colY) {
     const ctx = document.getElementById("anomalyChart").getContext("2d");
 
-    if (chartInstance) chartInstance.destroy(); // Очищаємо старий графік
+    if (chartInstance) chartInstance.destroy();
 
     const normalPoints = data
       .filter((d) => !d.is_anomaly)

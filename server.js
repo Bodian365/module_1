@@ -49,14 +49,17 @@ app.post("/api/analyze", upload.single("logfile"), (req, res) => {
         forest.fit(trainingData);
         const scores = forest.predict(trainingData);
 
-        const thresholdIndex = Math.floor(
+        const sortedScores = [...scores].sort((a, b) => b - a);
+
+        let anomaliesCount = Math.ceil(
           scores.length * config.contamination_rate,
         );
-        const sortedScores = [...scores].sort((a, b) => a - b);
-        const threshold = sortedScores[thresholdIndex];
+        if (anomaliesCount === 0) anomaliesCount = 1;
+
+        const threshold = sortedScores[anomaliesCount - 1];
 
         const analyzedData = results.map((row, index) => {
-          const isAnomaly = scores[index] <= threshold;
+          const isAnomaly = scores[index] >= threshold;
           return { ...row, is_anomaly: isAnomaly };
         });
 
